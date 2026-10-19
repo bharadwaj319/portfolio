@@ -64,8 +64,8 @@ go('#/project/unknown');ok(text().includes('404'),'Unknown project fallback');
 go('#/unknown');ok(text().includes('404'),'Unknown route fallback');
 // No external embeds, public profile links, analytics or GitHub changes in the app.
 const source=['dist/index.html','dist/script.js','dist/style.css','dist/data.js'].map(f=>fs.readFileSync(new URL(f,root),'utf8')).join('\n');
-ok(!/https?:\/\//.test(source),'No external asset or tracking dependencies');
+ok(!/https?:\/\//.test(source.replaceAll('https://bharadwaj-devarakonda-portfolio.legendbharadwaj.chatgpt.site','')),'No third-party asset or tracking dependencies');
 ok(!/github\.com/.test(source),'No invented GitHub URL');
-ok(fs.readFileSync(new URL('dist/index.html',root),'utf8').includes('noindex,nofollow'),'Indexing disabled in metadata');
+ok(fs.readFileSync(new URL('dist/index.html',root),'utf8').includes('content="index,follow"'),'Public indexing metadata');
 fs.writeFileSync('/tmp/bd-portfolio-snapshots.json',JSON.stringify(snapshots));
 console.log(`${checks} content, route, language, filter and event checks passed. ${snapshots.length} rendered documents captured for structural validation.`);

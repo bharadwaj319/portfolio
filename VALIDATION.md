@@ -7,7 +7,7 @@ Validated 19 October 2026.
 - Rendered-document checks cover heading/ID structure, internal route destinations, skill anchors, input labels and filter button state attributes.
 - All assets are local. No external analytics, image services, embeds or GitHub URLs are included.
 - Missing original files and scope boundaries are identified for every entry. The SolidWorks course overview and later generated thesis guidance are not represented as original design/research evidence.
-- The existing Sites access policy was confirmed as owner-only, with no external visitors or allowed groups. No access-policy change or GitHub modification was made.
+- The owner explicitly selected public website access on 19 October 2026. Publication metadata and the header were updated for that audience. The GitHub repository remains private; this export synchronises the public-site source and documentation without changing repository visibility.
 
 Run `node --check dist/data.js`, `node --check dist/script.js`, `node validate.mjs`, then `python validation/structure.py` from the checkout. Structural checks use lxml.
 

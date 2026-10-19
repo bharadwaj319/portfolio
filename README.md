@@ -1,13 +1,13 @@
 # Bharadwaj Devarakonda — Engineering Portfolio
 
-Private interactive portfolio covering mining, geotechnics, CAD, FEM/simulation, GIS and ground-movement research.
+Interactive engineering portfolio covering mining, geotechnics, CAD, FEM/simulation, GIS and ground-movement research.
 
 ## Website
 
-The live website remains privately hosted at:
+The public interactive website is hosted at:
 https://bharadwaj-devarakonda-portfolio.legendbharadwaj.chatgpt.site
 
-This repository stores the website source. GitHub Pages has not been enabled.
+This private repository stores the source of the public website hosted on Sites. GitHub Pages has not been enabled.
 
 ## Contents
 
