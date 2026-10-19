@@ -1,14 +1,15 @@
 # Portfolio validation
 
-Validated 19 October 2026.
+GitHub Pages migration prepared on 19 October 2026.
 
 - Eight project/dossier routes, home, project index, skills, profile and asset register render in English and German.
-- JavaScript syntax, discipline/context/software filters, combined filters, empty state, reset, direct links, filtered return navigation, invalid routes, language persistence and escaped search input passed deterministic runtime checks.
-- Rendered-document checks cover heading/ID structure, internal route destinations, skill anchors, input labels and filter button state attributes.
-- All assets are local. No external analytics, image services, embeds or GitHub URLs are included.
-- Missing original files and scope boundaries are identified for every entry. The SolidWorks course overview and later generated thesis guidance are not represented as original design/research evidence.
-- The owner explicitly selected public website access on 19 October 2026. Publication metadata and the header were updated for that audience. The GitHub repository remains private; this export synchronises the public-site source and documentation without changing repository visibility.
+- JavaScript syntax, discipline/context/software filters, combined filters, empty state, reset, direct links, filtered return navigation, invalid routes, language persistence and escaped search input are covered by deterministic checks.
+- Structural checks cover heading and ID uniqueness, route targets, skill anchors, input labels and filter state attributes across 33 rendered documents.
+- All static assets are local; the portfolio has no third-party runtime dependencies or analytics.
+- Project descriptions preserve their evidence boundaries and missing-asset lists.
+- Canonical and sharing metadata use the GitHub Pages address.
+- The publishing folder is generated from dist/ and verified byte-for-byte by scripts/prepare-pages.mjs. Relative asset paths and hash-based navigation support the /portfolio/ project path.
 
-Run `node --check dist/data.js`, `node --check dist/script.js`, `node validate.mjs`, then `python validation/structure.py` from the checkout. Structural checks use lxml.
+Run the validation commands listed in README.md.
 
-Limit: this environment has no supported control-browser skill. No preview server was started, and browser-based rendering, mobile visual QA and real-browser keyboard testing were not performed. Responsive CSS, focus styles, reduced-motion handling, labels and application logic were checked in source and deterministic tests. Deployment is verified separately by Sites.
+The automated checks run outside a real browser. Live browser rendering, viewport checks, and deployment verification are pending until GitHub Pages can be enabled. The current account requires a public repository or a plan upgrade to enable Pages; no plan purchase has been made.

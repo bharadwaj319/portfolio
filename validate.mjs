@@ -62,10 +62,10 @@ for(const language of ['en','de']){
 eq(storage.get('bd-language'),'de','Language preference stored');
 go('#/project/unknown');ok(text().includes('404'),'Unknown project fallback');
 go('#/unknown');ok(text().includes('404'),'Unknown route fallback');
-// No external embeds, public profile links, analytics or GitHub changes in the app.
+// Keep the portfolio free of third-party runtime dependencies.
 const source=['dist/index.html','dist/script.js','dist/style.css','dist/data.js'].map(f=>fs.readFileSync(new URL(f,root),'utf8')).join('\n');
-ok(!/https?:\/\//.test(source.replaceAll('https://bharadwaj-devarakonda-portfolio.legendbharadwaj.chatgpt.site','')),'No third-party asset or tracking dependencies');
-ok(!/github\.com/.test(source),'No invented GitHub URL');
+ok(!/https?:\/\//.test(source.replaceAll('https://bharadwaj319.github.io/portfolio/','')),'No third-party asset or tracking dependencies');
+ok(source.includes('https://bharadwaj319.github.io/portfolio/'),'GitHub Pages canonical URL');
 ok(fs.readFileSync(new URL('dist/index.html',root),'utf8').includes('content="index,follow"'),'Public indexing metadata');
 fs.writeFileSync('/tmp/bd-portfolio-snapshots.json',JSON.stringify(snapshots));
 console.log(`${checks} content, route, language, filter and event checks passed. ${snapshots.length} rendered documents captured for structural validation.`);
