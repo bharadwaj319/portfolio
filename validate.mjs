@@ -3,6 +3,8 @@ import {runInNewContext,Script} from 'node:vm';
 import assert from 'node:assert/strict';
 const context={window:{},document:{addEventListener(){}},Intl};
 runInNewContext(read('dist/data.js','utf8'),context);
+context.window.addEventListener=()=>{};
+runInNewContext(read('dist/cases.js','utf8'),context);
 runInNewContext(read('dist/disciplines.js','utf8'),context);
 const d=context.window.PORTFOLIO;
 const lab=context.window.EngineeringDisciplines;
@@ -27,5 +29,24 @@ for(const lang of ['en','de']){
  const ids=Array.from(html.matchAll(/\bid="([^"]+)"/g),m=>m[1]);assert.equal(ids.length,new Set(ids).size);
 }
 new Script(read('dist/script.js','utf8'));
-for(const name of ['data.js','script.js','disciplines.js','index.html','style.css','favicon.svg','quarry.webp','geotechnical.webp','mechanical.webp'])assert.deepEqual(read('dist/'+name),read('docs/'+name),name);
+for(const name of ['cases.js','cases.css','data.js','script.js','disciplines.js','index.html','style.css','favicon.svg','quarry.webp','geotechnical.webp','mechanical.webp'])assert.deepEqual(read('dist/'+name),read('docs/'+name),name);
 console.log('PASS: eight bilingual project entries, three discipline sections, nine sliders, three reset controls, illustrative lab calculations, JavaScript syntax, unique IDs and exact publishing copies.');
+
+const studies=context.window.CaseStudies.cases;
+const expected=[[92.38,68.95],[150,120],[500,1000/3],[9.6,19.2],[250,300],[48,57]];
+const all=Object.values(studies).flat();
+assert.equal(all.length,6);
+all.forEach((c,i)=>{
+ close(c.calc(c.base)[0],expected[i][0]);
+ close(c.calc(c.variant)[0],expected[i][1]);
+ for(const inputs of [c.base,c.variant,c.fields.map(f=>f[2]),c.fields.map(f=>f[3])]){
+  assert.ok(c.calc(inputs).every(Number.isFinite));
+ }
+});
+for(const lang of ['en','de']){
+ const html=lab.render(lang,d);
+ assert.equal((html.match(/class="study"/g)||[]).length,6);
+ assert.equal((html.match(/data-field="/g)||[]).length,18);
+ for(const c of all)assert.ok(html.includes(c.name.split('|')[lang==='de'?1:0]));
+}
+console.log('PASS: six bilingual cases, 18 additional inputs, worked examples and boundary values.');
