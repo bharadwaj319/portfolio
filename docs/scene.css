@@ -88,3 +88,15 @@
  .hero-mosaic{min-height:260px;gap:6px}.hero-tile{border-radius:12px}.hero-tile>span{left:10px;bottom:10px;font-size:.875rem}
  .shortcuts>div{grid-template-columns:1fr;gap:0;padding:16px 0}.shortcuts strong{margin-bottom:9px}.shortcuts a{padding:10px 0}
 }
+.cv-row,.cv-row>div,.cv-row a{display:flex;align-items:center}
+.cv-row{margin-top:20px;gap:12px;flex-wrap:wrap;font-size:.925rem}
+.cv-row>div{gap:7px}
+.cv-row a{background:#e2f1ec;color:#104e46;min-height:42px;font-weight:650;padding:8px 14px;border:1px solid #c5e0d8;border-radius:8px;transition:background .22s,color .22s}
+.cv-row a:hover,.cv-row a:focus-visible{background:#12584f;color:#fff}
+.cv-row small{color:var(--muted);font-size:.8125rem}
+.hero-copy .cv-row{animation-delay:270ms}
+.qr-card{flex:0 0 174px;text-align:center;padding:10px 8px 14px;background:white;border-radius:14px;width:174px}
+.qr-card img{margin:auto;width:144px;height:144px}
+.qr-card a{font-size:.875rem;text-decoration:underline;text-underline-offset:3px;color:#0c514c;font-weight:600}
+@media(max-width:1050px){.contact{flex-wrap:wrap}.qr-card{margin-top:16px}}
+@media(max-width:500px){.cv-row{gap:8px}.cv-row strong{width:100%}.cv-row a{min-height:44px}.hero .hero-meta{margin-top:16px}}
