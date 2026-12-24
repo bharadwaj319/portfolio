@@ -83,8 +83,8 @@ const list=Object.values(cases).flat();
 for(const c of list)states[c.id]=c.base.slice();
 function view(c){
  const v=states[c.id];
- return '<details class="study" id="'+c.id+'"><summary><span>'+tr(c.name)+'</span><span class="study-go" aria-hidden="true">+</span></summary><div class="study-content"><p class="study-question">'+tr(c.question)+'</p><div class="study-grid"><div class="study-inputs"><div class="study-actions"><button type="button" data-restore="base">'+tr('Reset|Zurücksetzen')+'</button><button type="button" data-restore="variant">'+tr(c.preset)+' ↗</button></div>'+
- c.fields.map(([label,u,min,max,step],i)=>'<label class="lab-field"><span class="lab-field-label"><span>'+tr(label)+'</span><output for="'+c.id+i+'">'+fmt(v[i])+' '+unit(u)+'</output></span><input id="'+c.id+i+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v[i]+'" data-field="'+i+'"></label>').join('')+
+ return '<details class="study" id="'+c.id+'"><summary><span>'+tr(c.name)+'</span><span class="study-go" aria-hidden="true">+</span></summary><div class="study-content"><p class="study-question">'+tr(c.question)+'</p><div class="study-grid"><div class="study-inputs"><div class="study-actions"><button type="button" data-restore="base">'+tr('Reset|Zurücksetzen')+'</button><button type="button" data-restore="variant">'+tr(c.preset)+'</button></div>'+
+ c.fields.map(([label,u,min,max,step],i)=>'<label class="lab-field"><span class="lab-field-label"><span>'+tr(label)+'</span><output for="'+c.id+i+'">'+fmt(v[i])+' '+unit(u)+'</output></span><input id="'+c.id+i+'" aria-label="'+tr(label)+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v[i]+'" data-field="'+i+'"></label>').join('')+
  '</div><div class="study-plot"><strong>'+tr(c.outputs[0][0])+' ('+unit(c.outputs[0][1])+')</strong><canvas role="img" aria-label="'+tr(c.outputs[0][0])+' / '+tr(c.fields[0][0])+'"></canvas><div class="study-legend"><span>● '+tr('Current|Aktuell')+'</span><span>○ '+tr('Reference|Ausgangswert')+'</span></div></div></div><div class="lab-metrics" aria-live="polite"></div><div class="study-reading"><div><h4>'+tr('Worked example|Rechenbeispiel')+'</h4><p>'+tr(c.work)+'</p></div><div><h4>'+tr('What changes on site?|Was bedeutet das für die Praxis?')+'</h4><p>'+tr(c.lesson)+'</p></div></div><div class="study-method"><b>'+c.formula+'</b><p>'+tr(c.limit)+'</p></div></div></details>';
 }
 function render(key,language){
@@ -112,6 +112,7 @@ function plot(c,box){
 }
 function refresh(c){
  const box=byId(c.id);if(!box)return;
+ window.SceneViews?.set(c.id,states[c.id]);
  const v=states[c.id],nums=c.calc(v),base=c.calc(c.base);
  box.querySelectorAll('input').forEach((el,i)=>{
  const [,u,min,max]=c.fields[i],value=fmt(v[i])+' '+unit(u);
@@ -134,5 +135,5 @@ function mount(){
  }
 }
 window.addEventListener('hashchange',()=>{const c=list.find(c=>location.hash==='#'+c.id);if(c&&byId(c.id))byId(c.id).open=true});
-window.CaseStudies={cases,render,mount};
+window.CaseStudies={cases,render,mount,states};
 })();

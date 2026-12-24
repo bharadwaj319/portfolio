@@ -29,7 +29,9 @@ for(const lang of ['en','de']){
  const ids=Array.from(html.matchAll(/\bid="([^"]+)"/g),m=>m[1]);assert.equal(ids.length,new Set(ids).size);
 }
 new Script(read('dist/script.js','utf8'));
-for(const name of ['cases.js','cases.css','data.js','script.js','disciplines.js','index.html','style.css','favicon.svg','quarry.webp','geotechnical.webp','mechanical.webp'])assert.deepEqual(read('dist/'+name),read('docs/'+name),name);
+new Script(read('dist/scene.js','utf8'));
+assert.equal(read('dist/script.js','utf8').split("https://www.linkedin.com/in/bharadwaj-devarakonda-50a356278/").length,3);
+for(const name of ['scene.js','scene.css','portrait.webp','cases.js' ,'cases.css','data.js','script.js','disciplines.js','index.html','style.css','favicon.svg','quarry.webp','geotechnical.webp','mechanical.webp'])assert.deepEqual(read('dist/'+name),read('docs/'+name),name);
 console.log('PASS: eight bilingual project entries, three discipline sections, nine sliders, three reset controls, illustrative lab calculations, JavaScript syntax, unique IDs and exact publishing copies.');
 
 const studies=context.window.CaseStudies.cases;

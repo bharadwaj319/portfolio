@@ -80,7 +80,7 @@ function render(lang,portfolio){
 }
 const $=id=>document.getElementById(id);
 function update(type){
- const v=values[type],r=calc[type](v);
+ const v=values[type],r=calc[type](v);window.SceneViews?.set(type,fields[type].map(f=>v[f.key]));
  fields[type].forEach(f=>{const e=$(type+'-'+f.key+'-value'),input=$(type+'-'+f.key);if(e)e.textContent=fmt(v[f.key],2)+' '+f.unit;if(input){input.setAttribute('aria-valuetext',fmt(v[f.key],2)+' '+f.unit);input.style.setProperty('--range-pct',((v[f.key]-f.min)/(f.max-f.min)*100)+'%')}});
  if(type==='geo'){if(!$('geo-peak'))return;$('geo-peak').textContent=fmt(r.peak,0);$('geo-inflection').textContent=fmt(r.inflection,0);$('geo-at30').textContent=fmt(r.at30,1);draw('geo')}
  if(type==='mech'){if(!$('mech-deflection'))return;$('mech-deflection').textContent=fmt(r.deflection,3);$('mech-stress').textContent=fmt(r.stress,1);$('mech-I').textContent=fmt(r.I,0);const warning=$('mech-warning');warning.hidden=r.ratio<.02;warning.textContent=T('Large deflection relative to span: the linear-elastic small-deflection model may be inaccurate.','Große Durchbiegung im Verhältnis zur Länge: Das linear-elastische Modell für kleine Verformungen kann ungenau sein.');draw('mech')}
@@ -122,6 +122,9 @@ function draw(type){
 }
 function mount(){
  window.CaseStudies.mount();
+ const inputs={...window.CaseStudies.states};
+ for(const k of Object.keys(fields))inputs[k]=fields[k].map(f=>values[k][f.key]);
+ window.SceneViews.mount(activeLang,inputs);
  if(observer)observer.disconnect();
  if(typeof ResizeObserver!=='undefined'){observer=new ResizeObserver(es=>es.forEach(e=>draw(e.target.id.split('-')[0])));['geo','mech'].forEach(id=>{const c=$(id+'-canvas');if(c)observer.observe(c)})}
  ['geo','mech','mine'].forEach(update);
